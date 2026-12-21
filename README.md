@@ -8,7 +8,18 @@ This repository is archived. I’ve ended development of this open-source versio
 
 The server connected AI assistants to SolidWorks through the Model Context Protocol (MCP). It could build 3D parts from feature descriptions and reconstruct parts from 2D technical drawings.
 
-![SolidWorks automation demo](./sample2.gif)
+## Running the included build
+
+The prebuilt server in `execution/solidworks/SolidworksExecution/bin/Debug/` does not include the SolidWorks interop DLL; it comes with your SolidWorks installation. Before running it:
+
+1. Copy `SolidWorks.Interop.sldworks.dll` from `C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\` into that `bin/Debug/` folder.
+2. If the DLL's version is not `34.3.2.3`, set `newVersion` under `SolidWorks.Interop.sldworks` in `SolidworksExecution.exe.config` (same folder) to your version. To read it:
+
+   ```powershell
+   [Reflection.AssemblyName]::GetAssemblyName("C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.sldworks.dll").Version.ToString()
+   ```
+
+Building from source with Visual Studio copies the DLL automatically.
 
 ## License
 
